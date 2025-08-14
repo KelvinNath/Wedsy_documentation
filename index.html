@@ -286,7 +286,7 @@
         .api-table tr:hover {
             background: var(--bg-secondary);
         }
-
+        
         /* Status badges */
         .badge {
             display: inline-block;
@@ -357,6 +357,11 @@
 
             .api-table {
                 font-size: 14px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
         }
 
@@ -494,47 +499,49 @@ pages/chats/[chatId].js      → wedsy.in/chats/:chatId
                 <section id="flow" class="section">
                     <h2>🔄 Page Flow & Connections</h2>
                     
-                    <table class="api-table">
-                        <thead>
-                            <tr>
-                                <th>Step</th>
-                                <th>Page/Action</th>
-                                <th>Description</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Discovery</td>
-                                <td>User lands on Homepage (/) or Decor Landing (/decor)</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Catalog Browse</td>
-                                <td>Navigate to Decor Listing (/decor/view?category=...)</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Product Details</td>
-                                <td>Click DecorCard to view Product Detail (/decor/view/[decor_id])</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Authentication</td>
-                                <td>LoginModalv2 triggers for protected actions</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Event Planning</td>
-                                <td>Access Event Planner (/event/[event_id]/planner)</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>User Dashboard</td>
-                                <td>My Account, Orders, Payments, and Chats</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-wrapper">
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Page/Action</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Discovery</td>
+                                    <td>User lands on Homepage (/) or Decor Landing (/decor)</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Catalog Browse</td>
+                                    <td>Navigate to Decor Listing (/decor/view?category=...)</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Product Details</td>
+                                    <td>Click DecorCard to view Product Detail (/decor/view/[decor_id])</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Authentication</td>
+                                    <td>LoginModalv2 triggers for protected actions</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Event Planning</td>
+                                    <td>Access Event Planner (/event/[event_id]/planner)</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>User Dashboard</td>
+                                    <td>My Account, Orders, Payments, and Chats</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <section id="components" class="section">
@@ -593,66 +600,68 @@ pages/chats/[chatId].js      → wedsy.in/chats/:chatId
                     <h2>🔌 API Endpoints</h2>
                     <p>All API calls are made to the base URL defined in <code>.env</code> as <code>NEXT_PUBLIC_API_URL</code>. All endpoints are internal REST APIs.</p>
 
-                    <table class="api-table">
-                        <thead>
-                            <tr>
-                                <th>Endpoint</th>
-                                <th>Method</th>
-                                <th>Purpose</th>
-                                <th>Called In</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>/auth/otp</td>
-                                <td><span class="badge info">POST</span></td>
-                                <td>Sends OTP to user's phone</td>
-                                <td>LoginModalv2.js</td>
-                            </tr>
-                            <tr>
-                                <td>/auth</td>
-                                <td><span class="badge info">POST</span></td>
-                                <td>Verifies OTP and logs user in</td>
-                                <td>LoginModalv2.js</td>
-                            </tr>
-                            <tr>
-                                <td>/auth/</td>
-                                <td><span class="badge success">GET</span></td>
-                                <td>Verifies token and fetches user data</td>
-                                <td>_app.js</td>
-                            </tr>
-                            <tr>
-                                <td>/decor</td>
-                                <td><span class="badge success">GET</span></td>
-                                <td>Fetches list of decor items</td>
-                                <td>decor/view/index.js</td>
-                            </tr>
-                            <tr>
-                                <td>/decor/:id</td>
-                                <td><span class="badge success">GET</span></td>
-                                <td>Fetches single decor item details</td>
-                                <td>decor/view/[decor_id].js</td>
-                            </tr>
-                            <tr>
-                                <td>/event</td>
-                                <td><span class="badge info">POST</span></td>
-                                <td>Creates new event for user</td>
-                                <td>event/index.js</td>
-                            </tr>
-                            <tr>
-                                <td>/user/wishlist/decor</td>
-                                <td><span class="badge info">POST</span></td>
-                                <td>Adds item to user's wishlist</td>
-                                <td>decor/view/[decor_id].js</td>
-                            </tr>
-                            <tr>
-                                <td>/payment</td>
-                                <td><span class="badge info">POST</span></td>
-                                <td>Creates payment order with Razorpay</td>
-                                <td>chat/ChatMessage.js</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-wrapper">
+                        <table class="api-table">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Purpose</th>
+                                    <th>Called In</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>/auth/otp</td>
+                                    <td><span class="badge info">POST</span></td>
+                                    <td>Sends OTP to user's phone</td>
+                                    <td>LoginModalv2.js</td>
+                                </tr>
+                                <tr>
+                                    <td>/auth</td>
+                                    <td><span class="badge info">POST</span></td>
+                                    <td>Verifies OTP and logs user in</td>
+                                    <td>LoginModalv2.js</td>
+                                </tr>
+                                <tr>
+                                    <td>/auth/</td>
+                                    <td><span class="badge success">GET</span></td>
+                                    <td>Verifies token and fetches user data</td>
+                                    <td>_app.js</td>
+                                </tr>
+                                <tr>
+                                    <td>/decor</td>
+                                    <td><span class="badge success">GET</span></td>
+                                    <td>Fetches list of decor items</td>
+                                    <td>decor/view/index.js</td>
+                                </tr>
+                                <tr>
+                                    <td>/decor/:id</td>
+                                    <td><span class="badge success">GET</span></td>
+                                    <td>Fetches single decor item details</td>
+                                    <td>decor/view/[decor_id].js</td>
+                                </tr>
+                                <tr>
+                                    <td>/event</td>
+                                    <td><span class="badge info">POST</span></td>
+                                    <td>Creates new event for user</td>
+                                    <td>event/index.js</td>
+                                </tr>
+                                <tr>
+                                    <td>/user/wishlist/decor</td>
+                                    <td><span class="badge info">POST</span></td>
+                                    <td>Adds item to user's wishlist</td>
+                                    <td>decor/view/[decor_id].js</td>
+                                </tr>
+                                <tr>
+                                    <td>/payment</td>
+                                    <td><span class="badge info">POST</span></td>
+                                    <td>Creates payment order with Razorpay</td>
+                                    <td>chat/ChatMessage.js</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <section id="styling" class="section">
