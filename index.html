@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedsy Frontend Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --text-muted: #666666;
+            --accent: #6366f1;
+            --accent-hover: #5855eb;
+            --border: #262626;
+            --code-bg: #1e1e1e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .light-mode {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --code-bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .theme-toggle {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .nav-menu {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transform: translateX(8px);
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .section:nth-child(even) {
+            animation-delay: 0.1s;
+        }
+
+        .section:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 32px 0 16px 0;
+        }
+
+        .section h4 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 24px 0 12px 0;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .section ul {
+            margin: 16px 0;
+            padding-left: 20px;
+        }
+
+        .section li {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .section li::marker {
+            color: var(--accent);
+        }
+
+        /* Code blocks */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 14px;
+            color: var(--accent);
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Tables */
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .api-table th {
+            background: var(--accent);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .api-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .api-table tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Status badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge.warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge.info {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--accent)10, var(--accent)20);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .nav-menu {
+                position: static;
+            }
+
+            .section {
+                padding: 24px;
+            }
+
+            .api-table {
+                font-size: 14px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--border);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">W</div>
+                    <h1>Wedsy Docs</h1>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    🌙 Toggle Theme
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-container">
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#overview" class="nav-item active">Project Overview</a>
+                    <a href="#changes" class="nav-item">Changes Overview</a>
+                    <a href="#routing" class="nav-item">Wiring & Routing</a>
+                    <a href="#flow" class="nav-item">Page Flow</a>
+                    <a href="#components" class="nav-item">Components</a>
+                    <a href="#data" class="nav-item">Data Flow</a>
+                    <a href="#api" class="nav-item">API Endpoints</a>
+                    <a href="#styling" class="nav-item">Styling</a>
+                    <a href="#setup" class="nav-item">Local Setup</a>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <section id="overview" class="section">
+                    <h2>🎯 Project Overview</h2>
+                    <p>Wedsy is a comprehensive wedding planning web application built with Next.js and React. It serves as a one-stop solution for users to plan events, with a primary focus on wedding decor and vendor management.</p>
+                    
+                    <div class="highlight-box">
+                        <h4>Key Features</h4>
+                        <ul>
+                            <li>Browse decor catalogs with advanced filtering</li>
+                            <li>Create and manage event plans</li>
+                            <li>Interactive vendor chat system</li>
+                            <li>Integrated payment processing</li>
+                            <li>Server-Side Rendering (SSR) for performance and SEO</li>
+                        </ul>
+                    </div>
+
+                    <p>The application is architected with a modern frontend stack, leveraging <code>Next.js</code> for SSR, component-based structure for maintainability, and <code>Tailwind CSS</code> for styling.</p>
+                </section>
+
+                <section id="changes" class="section">
+                    <h2>🔧 Changes Overview</h2>
+                    
+                    <h3>Error Resolution & Stability</h3>
+                    <p>Fixed critical runtime errors on the decor listing pages (<code>/decor</code> and <code>/decor/view</code>) caused by null data when the backend API was unavailable. Added conditional rendering checks to prevent application crashes.</p>
+                    
+                    <div class="badge success">Resolved</div>
+                    <p>Component import errors (<em>"Element type is invalid... but got: undefined"</em>) by correcting export/import paths, specifically for the RangeSlider component.</p>
+
+                    <h3>Infrastructure & SEO</h3>
+                    <div class="highlight-box">
+                        <h4>Reverse Proxy Implementation</h4>
+                        <p>Implemented a reverse proxy via <code>next.config.js</code> to serve the WordPress blog hosted on <code>hub.wedsy.in</code> from the <code>wedsy.in/blogs</code> path. This was a critical SEO requirement to consolidate domain authority.</p>
+                    </div>
+
+                    <h3>UI/UX Redesign</h3>
+                    <div class="badge warning">In Progress</div>
+                    <ul>
+                        <li>High-precision redesign of decor catalog pages based on Figma designs</li>
+                        <li>Replaced infinite scroll with server-side pagination system</li>
+                        <li>Modern, compact dropdown filter UI replacing original sidebar</li>
+                        <li>Complex, responsive masonry grid layout for product cards</li>
+                    </ul>
+                </section>
+
+                <section id="routing" class="section">
+                    <h2>🗺️ Wiring & Routing Structure</h2>
+                    
+                    <h3>Root Pages</h3>
+                    <div class="code-block">
+pages/index.js           → wedsy.in/           (Homepage)
+pages/decor/index.js     → wedsy.in/decor      (Decor Landing)
+pages/login.js           → wedsy.in/login      (Authentication)
+                    </div>
+
+                    <h3>Product Catalog</h3>
+                    <div class="code-block">
+pages/decor/view/index.js     → wedsy.in/decor/view?category=...
+pages/decor/view/[decor_id].js → wedsy.in/decor/view/:decor_id
+                    </div>
+
+                    <h3>Event Management</h3>
+                    <div class="code-block">
+pages/event/[event_id]/planner.js → wedsy.in/event/:event_id/planner
+pages/event/[event_id]/view.js    → wedsy.in/event/:event_id/view
+                    </div>
+
+                    <h3>User Account (Protected Routes)</h3>
+                    <div class="code-block">
+pages/my-account.js          → wedsy.in/my-account
+pages/my-orders/index.js     → wedsy.in/my-orders
+pages/chats/[chatId].js      → wedsy.in/chats/:chatId
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>Global App Shell</h4>
+                        <p>The <code>pages/_app.js</code> file serves as the main application wrapper, handling global concerns like the main layout (Header and Footer), user authentication state, and global modals.</p>
+                    </div>
+                </section>
+
+                <section id="flow" class="section">
+                    <h2>🔄 Page Flow & Connections</h2>
+                    
+                    <div class="api-table">
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Page/Action</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Discovery</td>
+                                <td>User lands on Homepage (/) or Decor Landing (/decor)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Catalog Browsing</td>
+                                <td>Navigate to Decor Listing (/decor/view?category=...)</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Product Details</td>
+                                <td>Click DecorCard to view Product Detail (/decor/view/[decor_id])</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Authentication</td>
+                                <td>LoginModalv2 triggers for protected actions</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Event Planning</td>
+                                <td>Access Event Planner (/event/[event_id]/planner)</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>User Dashboard</td>
+                                <td>My Account, Orders, Payments, and Chats</td>
+                            </tr>
+                        </tbody>
+                    </div>
+                </section>
+
+                <section id="components" class="section">
+                    <h2>🧩 Component Usage</h2>
+                    
+                    <h3>Layout Components <span class="badge info">components/layout/</span></h3>
+                    <ul>
+                        <li><code>Header.js</code> & <code>Footer.js</code> - Global header and footer rendered in _app.js</li>
+                        <li><code>LoginModalv2.js</code> - Primary modal for user login and OTP verification</li>
+                    </ul>
+
+                    <h3>Card Components <span class="badge info">components/cards/</span></h3>
+                    <ul>
+                        <li><code>DecorCard.js</code> - Most frequently used component for displaying products in grid</li>
+                        <li><code>DecorPackageCard.js</code> - Displays collections of decor items as packages</li>
+                    </ul>
+
+                    <h3>Product Detail Components <span class="badge info">components/product/</span></h3>
+                    <ul>
+                        <li><code>ProductDescriptionSidebar.js</code> - Left sidebar with "Can be used for" and "Includes"</li>
+                        <li><code>ProductImageGallery.js</code> - Central image display with clickable thumbnails</li>
+                        <li><code>ProductInfoPanel.js</code> - Right sidebar with name, price, quantity controls</li>
+                        <li><code>BrowseMoreDecor.js</code> - Similar products in masonry grid layout</li>
+                    </ul>
+
+                    <h3>Event Tool Components <span class="badge info">components/event-tool/</span></h3>
+                    <ul>
+                        <li><code>EventToolHeader.js</code> - Planner header for switching event days</li>
+                        <li><code>DecorItemsList.js</code> & <code>DecorPackagesList.js</code> - Lists of selected items</li>
+                        <li><code>EventSummaryTable.js</code> & <code>TotalSummaryTable.js</code> - Cost breakdown displays</li>
+                    </ul>
+                </section>
+
+                <section id="data" class="section">
+                    <h2>📊 Data Flow</h2>
+                    
+                    <h3>Server-Side (SSR)</h3>
+                    <div class="highlight-box">
+                        <h4>getServerSideProps</h4>
+                        <p>Key landing and listing pages use <code>getServerSideProps</code> for fast initial load times and SEO-friendly rendering. Data is fetched on the server and passed as props.</p>
+                    </div>
+
+                    <h3>Client-Side</h3>
+                    <p>Further data fetching handled on client side using <code>useEffect</code> hooks. When users apply filters or change pages, new API calls are triggered and data is stored in component state using <code>useState</code>.</p>
+
+                    <h3>Authentication Flow</h3>
+                    <ul>
+                        <li>JWT stored in browser's <code>localStorage</code></li>
+                        <li><code>_app.js</code> checks for token on initial load</li>
+                        <li>Token verification and user data fetching via API</li>
+                        <li>User data passed down to all pages and components as props</li>
+                    </ul>
+                </section>
+
+                <section id="api" class="section">
+                    <h2>🔌 API Endpoints</h2>
+                    <p>All API calls are made to the base URL defined in <code>.env</code> as <code>NEXT_PUBLIC_API_URL</code>. All endpoints are internal REST APIs.</p>
+
+                    <div class="api-table">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Purpose</th>
+                                <th>Called In</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>/auth/otp</td>
+                                <td><span class="badge info">POST</span></td>
+                                <td>Sends OTP to user's phone</td>
+                                <td>LoginModalv2.js</td>
+                            </tr>
+                            <tr>
+                                <td>/auth</td>
+                                <td><span class="badge info">POST</span></td>
+                                <td>Verifies OTP and logs user in</td>
+                                <td>LoginModalv2.js</td>
+                            </tr>
+                            <tr>
+                                <td>/auth/</td>
+                                <td><span class="badge success">GET</span></td>
+                                <td>Verifies token and fetches user data</td>
+                                <td>_app.js</td>
+                            </tr>
+                            <tr>
+                                <td>/decor</td>
+                                <td><span class="badge success">GET</span></td>
+                                <td>Fetches list of decor items</td>
+                                <td>decor/view/index.js</td>
+                            </tr>
+                            <tr>
+                                <td>/decor/:id</td>
+                                <td><span class="badge success">GET</span></td>
+                                <td>Fetches single decor item details</td>
+                                <td>decor/view/[decor_id].js</td>
+                            </tr>
+                            <tr>
+                                <td>/event</td>
+                                <td><span class="badge info">POST</span></td>
+                                <td>Creates new event for user</td>
+                                <td>event/index.js</td>
+                            </tr>
+                            <tr>
+                                <td>/user/wishlist/decor</td>
+                                <td><span class="badge info">POST</span></td>
+                                <td>Adds item to user's wishlist</td>
+                                <td>decor/view/[decor_id].js</td>
+                            </tr>
+                            <tr>
+                                <td>/payment</td>
+                                <td><span class="badge info">POST</span></td>
+                                <td>Creates payment order with Razorpay</td>
+                                <td>chat/ChatMessage.js</td>
+                            </tr>
+                        </tbody>
+                    </div>
+                </section>
+
+                <section id="styling" class="section">
+                    <h2>🎨 Styling</h2>
+                    
+                    <h3>Framework</h3>
+                    <p><strong>Tailwind CSS</strong> is used for all utility-first styling.</p>
+
+                    <h3>Component Library</h3>
+                    <p><strong>Flowbite React</strong> provides pre-styled components like modals and dropdowns.</p>
+
+                    <h3>Custom Styles</h3>
+                    <ul>
+                        <li><code>styles/globals.css</code> - Base styles, font imports (Montserrat), and global configurations</li>
+                        <li><strong>CSS Modules</strong> - For component-specific styles (e.g., <code>RangeSlider.module.css</code>)</li>
+                    </ul>
+                </section>
+
+                <section id="setup" class="section">
+                    <h2>⚡ Local Setup & Running</h2>
+                    
+                    <h3>Prerequisites</h3>
+                    <div class="code-block">
+• Node.js (v18 or later recommended)
+• npm or yarn  
+• MongoDB installed and running locally
+                    </div>
+
+                    <h3>Setup Steps</h3>
+                    <ol>
+                        <li>Clone the frontend (<code>wedsy-user</code>) and backend (<code>wedsy-server</code>) repositories</li>
+                        <li>Run <code>npm install</code> in both project directories</li>
+                        <li>Create a <code>.env</code> file in the frontend project and add the <code>NEXT_PUBLIC_API_URL</code></li>
+                    </ol>
+
+                    <h3>Running the Application</h3>
+                    <div class="highlight-box">
+                        <h4>Step-by-Step Process</h4>
+                        <ol>
+                            <li><strong>Start Database:</strong> Ensure MongoDB server is running<br><code>brew services start mongodb-community</code> (macOS)</li>
+                            <li><strong>Start Backend:</strong> Navigate to <code>wedsy-server</code> and run <code>npm start</code></li>
+                            <li><strong>Start Frontend:</strong> Navigate to <code>wedsy-user</code> and run <code>npm run dev</code></li>
+                        </ol>
+                    </div>
+
+                    <p>The application will be available at <code>http://localhost:3000</code></p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Last Updated: August 14, 2025 • Wedsy Frontend Technical Documentation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const themeToggle = document.querySelector('.theme-toggle');
+            if (document.body.classList.contains('light-mode')) {
+                themeToggle.textContent = '☀️ Toggle Theme';
+            } else {
+                themeToggle.textContent = '🌙 Toggle Theme';
+            }
+        }
+
+        // Smooth navigation and active states
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('.section');
+
+            // Handle navigation clicks
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                    
+                    // Update active state
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Update active navigation based on scroll
+            function updateActiveNav() {
+                const scrollPos = window.scrollY + 150;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+                    }
+                });
+            }
+
+            // Throttled scroll listener
+            let ticking = false;
+            function onScroll() {
+                if (!ticking) {
+                    requestAnimationFrame(function() {
+                        updateActiveNav();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener('scroll', onScroll);
+
+            // Add loading animation to code blocks
+            document.querySelectorAll('.code-block').forEach(block => {
+                block.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                block.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add hover effects to API table rows
+            document.querySelectorAll('.api-table tbody tr').forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.01)';
+                    this.style.transition = 'all 0.2s ease';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add copy functionality to code blocks
+            document.querySelectorAll('.code-block').forEach(block => {
+                const copyButton = document.createElement('button');
+                copyButton.innerHTML = '📋 Copy';
+                copyButton.style.cssText = `
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: var(--accent);
+                    color: white;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 6px 12px;
+                    font-size: 12px;
+                    cursor: pointer;
+                    opacity: 0;
+                    transition: all 0.3s ease;
+                `;
+                
+                block.style.position = 'relative';
+                block.appendChild(copyButton);
+                
+                block.addEventListener('mouseenter', () => {
+                    copyButton.style.opacity = '1';
+                });
+                
+                block.addEventListener('mouseleave', () => {
+                    copyButton.style.opacity = '0';
+                });
+                
+                copyButton.addEventListener('click', () => {
+                    navigator.clipboard.writeText(block.textContent.trim());
+                    copyButton.innerHTML = '✅ Copied!';
+                    setTimeout(() => {
+                        copyButton.innerHTML = '📋 Copy';
+                    }, 2000);
+                });
+            });
+
+            // Add smooth reveal animation for sections
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Reset sections for animation
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = `all 0.6s ease ${index * 0.1}s`;
+                observer.observe(section);
+            });
+
+            // Add floating action button for scroll to top
+            const scrollToTopBtn = document.createElement('button');
+            scrollToTopBtn.innerHTML = '↑';
+            scrollToTopBtn.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: var(--gradient);
+                color: white;
+                border: none;
+                font-size: 20px;
+                font-weight: bold;
+                cursor: pointer;
+                z-index: 1000;
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+            `;
+            
+            document.body.appendChild(scrollToTopBtn);
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Show/hide scroll to top button
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    scrollToTopBtn.style.opacity = '1';
+                    scrollToTopBtn.style.transform = 'translateY(0)';
+                } else {
+                    scrollToTopBtn.style.opacity = '0';
+                    scrollToTopBtn.style.transform = 'translateY(20px)';
+                }
+            });
+
+            // Add search functionality
+            const searchContainer = document.createElement('div');
+            searchContainer.style.cssText = `
+                position: sticky;
+                top: 100px;
+                margin-bottom: 20px;
+                z-index: 50;
+            `;
+            
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = '🔍 Search documentation...';
+            searchInput.style.cssText = `
+                width: 100%;
+                padding: 12px 16px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: var(--bg-secondary);
+                color: var(--text-primary);
+                font-size: 14px;
+                transition: all 0.3s ease;
+            `;
+            
+            searchContainer.appendChild(searchInput);
+            document.querySelector('.nav-menu').insertBefore(searchContainer, document.querySelector('.nav-item'));
+            
+            // Simple search functionality
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                const allSections = document.querySelectorAll('.section');
+                
+                if (query === '') {
+                    allSections.forEach(section => {
+                        section.style.display = 'block';
+                    });
+                    return;
+                }
+                
+                allSections.forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    if (text.includes(query)) {
+                        section.style.display = 'block';
+                        // Highlight matching text
+                        highlightText(section, query);
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+            
+            function highlightText(element, query) {
+                // Simple highlighting function
+                const walker = document.createTreeWalker(
+                    element,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+                
+                const textNodes = [];
+                let node;
+                
+                while (node = walker.nextNode()) {
+                    textNodes.push(node);
+                }
+                
+                textNodes.forEach(textNode => {
+                    const text = textNode.textContent;
+                    const regex = new RegExp(`(${query})`, 'gi');
+                    if (regex.test(text)) {
+                        const highlightedText = text.replace(regex, '<mark style="background: var(--accent); color: white; padding: 2px 4px; border-radius: 3px;">$1</mark>');
+                        const span = document.createElement('span');
+                        span.innerHTML = highlightedText;
+                        textNode.parentNode.replaceChild(span, textNode);
+                    }
+                });
+            }
+
+            // Add progress indicator
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: var(--gradient);
+                z-index: 1001;
+                transition: width 0.1s ease;
+            `;
+            
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                progressBar.style.width = scrollPercent + '%';
+            });
+        });
+    </script>
+</body>
+</html>
